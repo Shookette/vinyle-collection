@@ -10,9 +10,11 @@ COPY . .
 # .env / .env.local suffit, Vite les lit automatiquement.
 ARG VITE_DISCOGS_BASE_URL
 ARG VITE_DISCOGS_COLLECTIONS
+ARG VITE_DISCOGS_CONSUMER_KEY
+ARG VITE_DISCOGS_CONSUMER_SECRET
 
 # Les build args vides sont retirés pour ne pas écraser les valeurs du .env
-RUN for v in VITE_DISCOGS_BASE_URL VITE_DISCOGS_COLLECTIONS; do \
+RUN for v in VITE_DISCOGS_BASE_URL VITE_DISCOGS_COLLECTIONS VITE_DISCOGS_CONSUMER_KEY VITE_DISCOGS_CONSUMER_SECRET; do \
       eval "[ -z \"\$$v\" ] && unset $v"; \
     done; \
     npm run build
