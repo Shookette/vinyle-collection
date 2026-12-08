@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # --- Build ---
 FROM node:22-alpine AS build
 WORKDIR /app
@@ -7,15 +6,15 @@ RUN npm ci
 COPY . .
 
 # Surcharges optionnelles des valeurs du .env (docker build --build-arg ...).
-ARG DISCOGS_BASE_URL
-ARG DISCOGS_COLLECTIONS
+# Pour une nouvelle variable, pas besoin de l'ajouter ici : la mettre dans
+# .env / .env.local suffit, Vite les lit automatiquement.
+ARG VITE_DISCOGS_BASE_URL
+ARG VITE_DISCOGS_COLLECTIONS
+ARG VITE_DISCOGS_CONSUMER_KEY
+ARG VITE_DISCOGS_CONSUMER_SECRET
 
-# Le token Discogs passe par un secret BuildKit (ou par .env.local) : il n'est
-# ni gardé dans les couches de l'image, ni copié dans l'image finale.
-#   docker build --secret id=discogs_token,env=DISCOGS_TOKEN ...
 # Les build args vides sont retirés pour ne pas écraser les valeurs du .env
-RUN --mount=type=secret,id=discogs_token,env=DISCOGS_TOKEN \
-    for v in DISCOGS_BASE_URL DISCOGS_COLLECTIONS; do \
+RUN for v in VITE_DISCOGS_BASE_URL VITE_DISCOGS_COLLECTIONS VITE_DISCOGS_CONSUMER_KEY VITE_DISCOGS_CONSUMER_SECRET; do \
       eval "[ -z \"\$$v\" ] && unset $v"; \
     done; \
     npm run build
