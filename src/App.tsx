@@ -69,6 +69,14 @@ function App() {
           <Item key={`${collection.id}-${collection.user_name}`} item={collection} />
         ))}
       </main>
+
+      {/* Attribution exigée par les conditions d'utilisation de l'API Discogs. */}
+      <footer className="mx-auto max-w-page px-gutter pb-6 text-center text-xs text-fg-subtle">
+        Données fournies par{" "}
+        <a href="https://www.discogs.com" target="_blank" rel="noreferrer" className="underline">
+          Discogs
+        </a>
+      </footer>
     </>
   );
 }

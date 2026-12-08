@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "collection": "node scripts/fetch-collections.mjs",
+    "predev": "npm run collection",
     "dev": "vite",
+    "prebuild": "npm run collection",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "fmt": "oxfmt",

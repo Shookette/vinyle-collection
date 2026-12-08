@@ -4,9 +4,17 @@ services:
       context: .
       # Facultatif : surcharge les valeurs du .env au moment du build
       args:
-        VITE_DISCOGS_COLLECTIONS: "laureanne.leneel:Laure-Anne,shookete:Jeremy"
+        DISCOGS_COLLECTIONS: "laureanne.leneel:Laure-Anne,shookete:Jeremy"
+      # Token Discogs : DISCOGS_TOKEN=xxx docker compose up -d --build
+      # (ou mettre DISCOGS_TOKEN dans .env.local)
+      secrets:
+        - discogs_token
     image: vinyle-collection:latest
     container_name: vinyle-collection
     restart: unless-stopped
     ports:
       - "8080:80"
+
+secrets:
+  discogs_token:
+    environment: DISCOGS_TOKEN

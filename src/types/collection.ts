@@ -68,3 +68,9 @@ export type Collection = {
   pagination: Pagination;
   releases: ItemType[];
 };
+
+// Contenu de public/collection.json, généré par scripts/fetch-collections.mjs
+export type CollectionFile = {
+  generated_at: string;
+  items: ItemType[];
+};
